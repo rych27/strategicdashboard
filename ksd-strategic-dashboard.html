@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSD — Strategic Plan Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #22201C;
+    --ink-soft: #55524A;
+    --paper: #FAF9F6;
+    --paper-dim: #F1EEE7;
+    --line: #DAD5C9;
+    --navy: #1C2B3A;
+    --navy-soft: #2E4256;
+    --teal: #3A7D7D;
+    --teal-bg: #E4EFEE;
+    --amber: #C77D3C;
+    --amber-bg: #F6EADC;
+    --brick: #A6432F;
+    --brick-bg: #F3E3DE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead {
+    background: var(--navy);
+    color: var(--paper);
+    padding: 40px 0 32px;
+  }
+
+  .masthead .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .masthead-title {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 34px;
+    letter-spacing: -0.01em;
+  }
+
+  .masthead-sub {
+    font-size: 13px;
+    color: #A9B7C4;
+    margin-top: 6px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .masthead-meta {
+    text-align: right;
+    font-size: 13px;
+    color: #A9B7C4;
+    line-height: 1.7;
+  }
+
+  .masthead-meta strong {
+    color: var(--paper);
+    font-weight: 600;
+  }
+
+  .fy-strip {
+    border-top: 1px solid #3C4E60;
+    margin-top: 28px;
+    padding-top: 16px;
+    display: flex;
+    gap: 28px;
+    font-size: 12.5px;
+    color: #C3CDD6;
+  }
+
+  .fy-strip span.active {
+    color: var(--paper);
+    font-weight: 600;
+    border-bottom: 2px solid var(--amber);
+    padding-bottom: 14px;
+  }
+
+  /* ---------- Method note ---------- */
+  .method-note {
+    background: var(--paper-dim);
+    border-left: 3px solid var(--navy);
+    border-radius: 2px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 28px 0;
+    line-height: 1.6;
+  }
+
+  .method-note strong { color: var(--navy); }
+
+  /* ---------- Summary ledger ---------- */
+  .summary {
+    padding: 8px 0 8px;
+  }
+
+  .summary-row {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    flex-wrap: wrap;
+  }
+
+  .summary-cell {
+    flex: 1;
+    min-width: 180px;
+    padding: 20px 24px;
+    border-right: 1px solid var(--line);
+  }
+
+  .summary-cell:last-child { border-right: none; }
+
+  .summary-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+
+  .summary-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .summary-value small {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin-left: 4px;
+  }
+
+  .summary-delta {
+    font-size: 12px;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .delta-up { color: var(--teal); }
+  .delta-down { color: var(--brick); }
+  .delta-flat { color: var(--ink-soft); }
+
+  /* ---------- Section ---------- */
+  .section {
+    padding: 44px 0 8px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .section-title {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--navy);
+  }
+
+  .section-note {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 2px solid var(--ink);
+    margin-top: 36px;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--ink-soft);
+    padding: 12px 18px 14px;
+    cursor: pointer;
+    position: relative;
+    top: 2px;
+    border-bottom: 2px solid transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tab-btn .tab-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-left: 7px;
+  }
+
+  .tab-btn:hover { color: var(--navy); }
+
+  .tab-btn.active {
+    color: var(--navy);
+    border-bottom-color: var(--amber);
+  }
+
+  .tab-btn.active .tab-count { color: var(--amber); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ---------- KPI ledger rows ---------- */
+  .kpi-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: 22px 240px 1fr 190px 108px;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 0;
+    width: 100%;
+    background: none;
+    border: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kpi-row:hover { background: var(--paper-dim); }
+
+  .kpi-item.open .kpi-row { background: var(--paper-dim); }
+
+  .kpi-caret {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    transition: transform 0.25s ease;
+    flex: none;
+  }
+
+  .kpi-item.open .kpi-caret { transform: rotate(90deg); color: var(--navy); }
+
+  .kpi-caret svg { width: 11px; height: 11px; }
+
+  .kpi-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .kpi-name .kpi-sub {
+    display: block;
+    font-weight: 400;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+
+  /* ---------- Detail panel ---------- */
+  .kpi-detail {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+  }
+
+  .kpi-item.open .kpi-detail {
+    grid-template-rows: 1fr;
+  }
+
+  .kpi-detail-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .kpi-detail-content {
+    margin: 0 0 22px 46px;
+    padding: 18px 22px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--navy);
+    border-radius: 2px;
+  }
+
+  .detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .detail-table th {
+    text-align: right;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    font-weight: 600;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .detail-table th:first-child { text-align: left; }
+
+  .detail-table td {
+    text-align: right;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .detail-table td:first-child {
+    text-align: left;
+    font-family: 'IBM Plex Sans', sans-serif;
+    color: var(--ink-soft);
+  }
+
+  .detail-table tr:last-child td { border-bottom: none; }
+
+  .detail-table td.dv-up { color: var(--teal); font-weight: 600; }
+  .detail-table td.dv-down { color: var(--brick); font-weight: 600; }
+
+  .detail-foot {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* three-year bar comparison — the signature element */
+  .year-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    height: 64px;
+  }
+
+  .year-bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 58px;
+  }
+
+  .year-bar-track {
+    width: 100%;
+    height: 48px;
+    display: flex;
+    align-items: flex-end;
+    background: var(--paper-dim);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .year-bar-fill {
+    width: 100%;
+    border-radius: 2px 2px 0 0;
+    transition: height 0.4s ease;
+  }
+
+  .year-bar-label {
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .year-bar-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .fill-teal { background: var(--teal); }
+  .fill-amber { background: var(--amber); }
+  .fill-brick { background: var(--brick); }
+  .fill-navy { background: var(--navy-soft); }
+
+  .kpi-current {
+    text-align: right;
+  }
+
+  .kpi-current-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .kpi-current-delta {
+    font-size: 11.5px;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  .status-pill {
+    justify-self: end;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 20px;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+
+  .status-improving { background: var(--teal-bg); color: var(--teal); }
+  .status-flat { background: var(--amber-bg); color: var(--amber); }
+  .status-declined { background: var(--brick-bg); color: var(--brick); }
+
+  /* ---------- Legend ---------- */
+  .legend {
+    display: flex;
+    gap: 28px;
+    padding: 18px 0 4px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    flex-wrap: wrap;
+  }
+
+  .legend-item { display: flex; align-items: center; gap: 7px; }
+  .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+
+  .expand-all-btn {
+    margin-left: auto;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+  }
+
+  .expand-all-btn:hover { background: var(--paper-dim); border-color: var(--ink-soft); }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    margin-top: 56px;
+    padding: 24px 0 48px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .kpi-row {
+      grid-template-columns: 18px 1fr;
+      grid-template-areas:
+        "caret name"
+        "caret bars"
+        "caret current"
+        "caret status";
+      gap: 10px 14px;
+    }
+    .kpi-caret { grid-area: caret; }
+    .kpi-name { grid-area: name; }
+    .year-bars { grid-area: bars; }
+    .kpi-current { grid-area: current; text-align: left; }
+    .status-pill { grid-area: status; justify-self: start; }
+    .kpi-detail-content { margin-left: 18px; }
+    .detail-table { font-size: 12px; }
+    .summary-cell {
+      flex: 1 1 50%;
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
+    .masthead .wrap { flex-direction: column; align-items: flex-start; }
+    .masthead-meta { text-align: left; }
+    .tabs { gap: 0; }
+    .tab-btn { font-size: 14.5px; padding: 10px 12px 12px; }
+    .tab-btn .tab-count { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .year-bar-fill { transition: none; }
+    .kpi-detail { transition: none; }
+    .kpi-caret { transition: none; }
+  }
+
+  .kpi-row:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: -2px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div>
+      <div class="masthead-title">KSD</div>
+      <div class="masthead-sub">Strategic Plan Progress Dashboard</div>
+    </div>
+    <div class="masthead-meta">
+      Reporting period: <strong>2022-23 – 2024-25</strong><br>
+      Districtwide performance data<br>
+      Dashboard generated: <strong>July 27, 2026</strong>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="fy-strip">
+      <span>2022-23</span>
+      <span>2023-24</span>
+      <span class="active">2024-25</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="method-note">
+    <strong>About this data —</strong> Figures below are pulled directly from your uploaded file: Districtwide 4- and 5-year adjusted cohort graduation rates, and IAR/ISA proficiency rates, 2022-23 through 2024-25. Your file didn't include target or goal values, so the badges on each row show year-over-year direction (Improving / Declined) rather than distance to a specific goal. Send over targets from your strategic plan or ISBE accountability metrics and I can wire up true on-track/behind status.
+  </div>
+
+  <!-- ============ SUMMARY LEDGER ============ -->
+  <section class="summary">
+    <div class="summary-row">
+      <div class="summary-cell">
+        <div class="summary-label">4-Yr Graduation Rate</div>
+        <div class="summary-value">85.1<small>%</small></div>
+        <div class="summary-delta delta-up">▲ 7.3 pts vs. 2023-24</div>
+      </div>
+      <div class="summary-cell">
+        <div class="summary-label">5-Yr Graduation Rate</div>
+        <div class="summary-value">79.2<small>%</small></div>
+        <div class="summary-delta delta-up">▲ 1.1 pts vs. 2023-24</div>
+      </div>
+      <div class="summary-cell">
+        <div class="summary-label">IAR ELA Proficiency</div>
+        <div class="summary-value">25.8<small>%</small></div>
+        <div class="summary-delta delta-up">▲ 9.4 pts vs. 2023-24</div>
+      </div>
+      <div class="summary-cell">
+        <div class="summary-label">IAR Math Proficiency</div>
+        <div class="summary-value">16.1<small>%</small></div>
+        <div class="summary-delta delta-up">▲ 7.8 pts vs. 2023-24</div>
+      </div>
+      <div class="summary-cell">
+        <div class="summary-label">ISA Science Proficiency</div>
+        <div class="summary-value">20.8<small>%</small></div>
+        <div class="summary-delta delta-down">▼ 0.7 pts vs. 2023-24</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TABS ============ -->
+  <div class="tabs" role="tablist" aria-label="Metric categories">
+    <button class="tab-btn active" id="tabbtn-grad" role="tab" aria-selected="true" aria-controls="tabpanel-grad" onclick="showTab('grad')">
+      Cohort Graduation Rates<span class="tab-count">2</span>
+    </button>
+    <button class="tab-btn" id="tabbtn-prof" role="tab" aria-selected="false" aria-controls="tabpanel-prof" onclick="showTab('prof')">
+      State Assessment Proficiency<span class="tab-count">3</span>
+    </button>
+  </div>
+
+  <!-- ============ GRADUATION RATES ============ -->
+  <div class="tab-panel active" id="tabpanel-grad" role="tabpanel" aria-labelledby="tabbtn-grad">
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title">Cohort Graduation Rates</div>
+      <div class="section-note">Districtwide · 2022-23 – 2024-25</div>
+    </div>
+
+    <div class="kpi-item" id="item-grad4">
+      <button class="kpi-row" aria-expanded="false" aria-controls="detail-grad4" onclick="toggleKpi('grad4')">
+        <span class="kpi-caret"><svg viewBox="0 0 8 12" fill="none"><path d="M1 1L7 6L1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="kpi-name">
+          4-Year Adjusted Cohort<span class="kpi-sub">Graduation Rate</span>
+        </span>
+        <span class="year-bars">
+          <span class="year-bar-group">
+            <span class="year-bar-track"><span class="year-bar-fill fill-navy" style="height: 71%"></span></span>
+            <span class="year-bar-value">71.4%</span>
+            <span class="year-bar-label">22-23</span>
+          </span>
+          <span class="year-bar-group">
+            <span class="year-bar-track"><span class="year-bar-fill fill-navy" style="height: 78%"></span></span>
+            <span class="year-bar-value">77.8%</span>
+            <span class="year-bar-label">23-24</span>
+          </span>
+          <span class="year-bar-group">
+            <span class="year-bar-track"><span class="year-bar-fill fill-teal" style="height: 85%"></span></span>
+            <span class="year-bar-value">85.1%</span>
+            <span class="year-bar-label">24-25</span>
+          </span>
+        </span>
+        <span class="kpi-current">
+          <span class="kpi-current-value">85.1%</span>
+          <span class="kpi-current-delta" style="color:var(--teal)">▲ 13.7 pts since 2022-23</span>
+        </span>
+        <span class="status-pill status-improving">Improving</span>
+      </button>
+      <div class="kpi-detail" id="detail-grad4">
+        <div class="kpi-detail-inner">
+          <div class="kpi-detail-content">
+            <table class="detail-table">
+              <thead>
+                <tr><th>School Year</th><th>4-Yr Grad. Rate</th><th>Change vs. Prior Yr</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2022-23</td><td>71.4%</td><td>—</td></tr>
+                <tr><td>2023-24</td><td>77.8%</td><td class="dv-up">▲ 6.4 pts</td></tr>
+                <tr><td>2024-25</td><td>85.1%</td><td class="dv-up">▲ 7.3 pts</td></tr>
+              </tbody>
+            </table>
+            <div class="detail-foot">Districtwide. Total change 2022-23 → 2024-25: <strong style="color:var(--teal)">▲ 13.7 pts</strong>. Source: district-provided data export.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-item" id="item-grad5">
+      <button class="kpi-row" aria-expanded="false" aria-controls="detail-grad5" onclick="toggleKpi('grad5')">
+        <span class="kpi-caret"><svg viewBox="0 0 8 12" fill="none"><path d="M1 1L7 6L1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="kpi-name">
+          5-Year Adjusted Cohort<span class="kpi-sub">Graduation Rate</span>
+        </span>
+        <span class="year-bars">
+          <span class="year-bar-group">
+            <span class="year-bar-track"><span class="year-bar-fill fill-navy" style="height: 65%"></span></span>
+            <span class="year-bar-value">64.6%</span>
+            <span class="year-bar-label">22-23</span>
+          </span>
+          <span class="year-bar-group">
+            <span class="year-bar-track"><span class="year-bar-fill fill-navy" style="height: 78%"></span></span>
+            <span class="year-bar-value">78.1%</span>
+            <span class="year-bar-label">23-24</span>
+          </span>
+          <span class="year-bar-group">
+            <span class="year-bar-track"><span class="year-bar-fill fill-teal" style="height: 79%"></span></span>
+            <span class="year-bar-value">79.2%</span>
+            <span class="year-bar-label">24-25</span>
+          </span>
+        </span>
+        <span class="kpi-current">
+          <span class="kpi-current-value">79.2%</span>
+          <span class="kpi-current-delta" style="color:var(--teal)">▲ 14.6 pts since 2022-23</span>
+        </span>
+        <span class="status-pill status-improving">Improving</span>
+      </button>
+      <div class="kpi-detail" id="detail-grad5">
+        <div class="kpi-detail-inner">
+          <div class="kpi-detail-content">
+            <table class="detail-table">
+              <thead>
+                <tr><th>School Year</th><th>5-Yr Grad. Rate</th><th>Change vs. Prior Yr</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2022-23</td><td>64.6%</td><td>—</td></tr>
+                <tr><td>2023-24</td><td>78.1%</td><td class="dv-up">▲ 13.5 pts</td></tr>
+                <tr><td>2024-25</td><td>79.2%</td><td class="dv-up">▲ 1.1 pts</td></tr>
+              </tbody>
+            </table>
+            <div class="detail-foot">Districtwide. Total change 2022-23 → 2024-25: <strong style="color:var(--teal)">▲ 14.6 pts</strong>. Source: district-provided data export.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ============ STATE ASSESSMENT PROFICIENCY ============ -->
+  <div class="tab-panel" id="tabpanel-prof" role="tabpanel" aria-labelledby="tabbtn-prof">
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title">State Assessment Proficiency</div>
+      <div class="section-note">% scoring proficient or advanced · Districtwide · 2022-23 – 2024-25</div>
+    </div>
+
+    <div class="kpi-item" id="item-ela">
+      <button class="kpi-row" aria-expanded="false" aria-controls="detail-ela" onclick="toggleKpi('ela')">
+        <span class="kpi-caret"><svg viewBox="0 0 8 12" fill="none"><path d="M1 1L7 6L1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="kpi-name">
+          IAR ELA<span class="kpi-sub">Illinois Assessment of Readiness</span>
+        </span>
+        <span class="year-bars">
+          <span class="year-bar-group">
+            <span class="year-bar-track"><span class="year-bar-fill fill-navy" style="height: 15%"></span></span>
+            <span class="year-bar-value">15.0%</span>
+            <span class="year-bar-label">22-23</span>
+          </span>
+          <span class="year-bar-group">
+            <span class="year-bar-track"><span class="year-bar-fill fill-navy" style="height: 16%"></span></span>
+            <span class="year-bar-value">16.4%</span>
+            <span class="year-bar-label">23-24</span>
+          </span>
+          <span class="year-bar-group">
+            <span class="year-bar-track"><span class="year-bar-fill fill-teal" style="height: 26%"></span></span>
+            <span class="year-bar-value">25.8%</span>
+            <span class="year-bar-label">24-25</span>
+          </span>
+        </span>
+        <span class="kpi-current">
+          <span class="kpi-current-value">25.8%</span>
+          <span class="kpi-current-delta" style="color:var(--teal)">▲ 10.8 pts since 2022-23</span>
+        </span>
+        <span class="status-pill status-improving">Improving</span>
+      </button>
+      <div class="kpi-detail" id="detail-ela">
+        <div class="kpi-detail-inner">
+          <div class="kpi-detail-content">
+            <table class="detail-table">
+              <thead>
+                <tr><th>School Year</th><th>% Proficient+Adv.</th><th>Change vs. Prior Yr</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2022-23</td><td>15.0%</td><td>—</td></tr>
+                <tr><td>2023-24</td><td>16.4%</td><td class="dv-up">▲ 1.4 pts</td></tr>
+                <tr><td>2024-25</td><td>25.8%</td><td class="dv-up">▲ 9.4 pts</td></tr>
+              </tbody>
+            </table>
+            <div class="detail-foot">Districtwide, % scoring proficient or advanced on IAR ELA. Total change 2022-23 → 2024-25: <strong style="color:var(--teal)">▲ 10.8 pts</strong>. Source: district-provided data export.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-item" id="item-math">
+      <button class="kpi-row" aria-expanded="false" aria-controls="detail-math" onclick="toggleKpi('math')">
+        <span class="kpi-caret"><svg viewBox="0 0 8 12" fill="none"><path d="M1 1L7 6L1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="kpi-name">
+          IAR Math<span class="kpi-sub">Illinois Assessment of Readiness</span>
+        </span>
+        <span class="year-bars">
+          <span class="year-bar-group">
+            <span class="year-bar-track"><span class="year-bar-fill fill-navy" style="height: 9%"></span></span>
+            <span class="year-bar-value">8.9%</span>
+            <span class="year-bar-label">22-23</span>
+          </span>
+          <span class="year-bar-group">
+            <span class="year-bar-track"><span class="year-bar-fill fill-navy" style="height: 8%"></span></span>
+            <span class="year-bar-value">8.3%</span>
+            <span class="year-bar-label">23-24</span>
+          </span>
+          <span class="year-bar-group">
+            <span class="year-bar-track"><span class="year-bar-fill fill-teal" style="height: 16%"></span></span>
+            <span class="year-bar-value">16.1%</span>
+            <span class="year-bar-label">24-25</span>
+          </span>
+        </span>
+        <span class="kpi-current">
+          <span class="kpi-current-value">16.1%</span>
+          <span class="kpi-current-delta" style="color:var(--teal)">▲ 7.2 pts since 2022-23</span>
+        </span>
+        <span class="status-pill status-improving">Improving</span>
+      </button>
+      <div class="kpi-detail" id="detail-math">
+        <div class="kpi-detail-inner">
+          <div class="kpi-detail-content">
+            <table class="detail-table">
+              <thead>
+                <tr><th>School Year</th><th>% Proficient+Adv.</th><th>Change vs. Prior Yr</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2022-23</td><td>8.9%</td><td>—</td></tr>
+                <tr><td>2023-24</td><td>8.3%</td><td class="dv-down">▼ 0.6 pts</td></tr>
+                <tr><td>2024-25</td><td>16.1%</td><td class="dv-up">▲ 7.8 pts</td></tr>
+              </tbody>
+            </table>
+            <div class="detail-foot">Districtwide, % scoring proficient or advanced on IAR Math. Total change 2022-23 → 2024-25: <strong style="color:var(--teal)">▲ 7.2 pts</strong>. Source: district-provided data export.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-item" id="item-sci">
+      <button class="kpi-row" aria-expanded="false" aria-controls="detail-sci" onclick="toggleKpi('sci')">
+        <span class="kpi-caret"><svg viewBox="0 0 8 12" fill="none"><path d="M1 1L7 6L1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="kpi-name">
+          ISA Science<span class="kpi-sub">Illinois Science Assessment</span>
+        </span>
+        <span class="year-bars">
+          <span class="year-bar-group">
+            <span class="year-bar-track"><span class="year-bar-fill fill-navy" style="height: 20%"></span></span>
+            <span class="year-bar-value">19.5%</span>
+            <span class="year-bar-label">22-23</span>
+          </span>
+          <span class="year-bar-group">
+            <span class="year-bar-track"><span class="year-bar-fill fill-navy" style="height: 22%"></span></span>
+            <span class="year-bar-value">21.5%</span>
+            <span class="year-bar-label">23-24</span>
+          </span>
+          <span class="year-bar-group">
+            <span class="year-bar-track"><span class="year-bar-fill fill-brick" style="height: 21%"></span></span>
+            <span class="year-bar-value">20.8%</span>
+            <span class="year-bar-label">24-25</span>
+          </span>
+        </span>
+        <span class="kpi-current">
+          <span class="kpi-current-value">20.8%</span>
+          <span class="kpi-current-delta" style="color:var(--teal)">▲ 1.3 pts since 2022-23</span>
+        </span>
+        <span class="status-pill status-declined">Declined</span>
+      </button>
+      <div class="kpi-detail" id="detail-sci">
+        <div class="kpi-detail-inner">
+          <div class="kpi-detail-content">
+            <table class="detail-table">
+              <thead>
+                <tr><th>School Year</th><th>% Proficient+Adv.</th><th>Change vs. Prior Yr</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2022-23</td><td>19.5%</td><td>—</td></tr>
+                <tr><td>2023-24</td><td>21.5%</td><td class="dv-up">▲ 2.0 pts</td></tr>
+                <tr><td>2024-25</td><td>20.8%</td><td class="dv-down">▼ 0.7 pts</td></tr>
+              </tbody>
+            </table>
+            <div class="detail-foot">Districtwide, % scoring proficient or advanced on ISA Science. Total change 2022-23 → 2024-25: <strong style="color:var(--teal)">▲ 1.3 pts</strong>, though the most recent year dipped slightly. Source: district-provided data export.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span> Improving — up from the prior year</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--brick)"></span> Declined — down from the prior year</div>
+    <button type="button" class="expand-all-btn" id="expandAllBtn" onclick="toggleAll()">Expand all rows</button>
+  </div>
+
+  <footer class="footer">
+    <span>KSD — Strategic Plan Dashboard</span>
+    <span>Source: district-provided data export</span>
+  </footer>
+
+</main>
+
+<script>
+  const KPI_IDS = ['grad4', 'grad5', 'ela', 'math', 'sci'];
+  const TAB_KPIS = { grad: ['grad4', 'grad5'], prof: ['ela', 'math', 'sci'] };
+  let activeTab = 'grad';
+
+  function showTab(tab) {
+    activeTab = tab;
+    Object.keys(TAB_KPIS).forEach(t => {
+      document.getElementById('tabbtn-' + t).classList.toggle('active', t === tab);
+      document.getElementById('tabbtn-' + t).setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      document.getElementById('tabpanel-' + t).classList.toggle('active', t === tab);
+    });
+    syncExpandAllLabel();
+  }
+
+  function toggleKpi(id) {
+    const item = document.getElementById('item-' + id);
+    const btn = item.querySelector('.kpi-row');
+    const isOpen = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    syncExpandAllLabel();
+  }
+
+  function toggleAll() {
+    const idsInView = TAB_KPIS[activeTab];
+    const anyClosed = idsInView.some(id => !document.getElementById('item-' + id).classList.contains('open'));
+    idsInView.forEach(id => {
+      const item = document.getElementById('item-' + id);
+      const btn = item.querySelector('.kpi-row');
+      item.classList.toggle('open', anyClosed);
+      btn.setAttribute('aria-expanded', anyClosed ? 'true' : 'false');
+    });
+    syncExpandAllLabel();
+  }
+
+  function syncExpandAllLabel() {
+    const idsInView = TAB_KPIS[activeTab];
+    const allOpen = idsInView.every(id => document.getElementById('item-' + id).classList.contains('open'));
+    document.getElementById('expandAllBtn').textContent = allOpen ? 'Collapse all rows' : 'Expand all rows';
+  }
+</script>
+
+</body>
+</html>
